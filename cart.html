@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - Cửa Hàng Giày</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-yellow-400 border-b-4 border-black">
+        <div class="container mx-auto px-4">
+            <div class="flex h-20 items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <span class="text-4xl">👟</span>
+                    <span class="text-2xl font-bold text-red-600">CỬA HÀNG GIÀY</span>
+                </a>
+                <nav class="flex items-center space-x-4">
+                    <a href="index.html" class="px-4 py-2 text-lg font-bold border-2 border-black bg-white">TRANG CHỦ</a>
+                    <a href="products.html" class="px-4 py-2 text-lg font-bold border-2 border-black bg-white">SẢN PHẨM</a>
+                    <a href="cart.html">
+                        <div class="relative bg-blue-500 px-6 py-2 border-2 border-black">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white w-7 h-7 flex items-center justify-center rounded-full border-2 border-black font-bold hidden">0</span>
+                        </div>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <div class="min-h-screen bg-gradient-to-b from-purple-200 to-blue-200">
+            <div class="container mx-auto px-4 py-8">
+                <h1 class="text-6xl font-bold text-center mb-8 text-red-600">🛒 GIỎ HÀNG CỦA BẠN</h1>
+
+                <!-- Empty Cart -->
+                <div id="empty-cart" class="hidden">
+                    <div class="flex items-center justify-center">
+                        <div class="text-center bg-white border-4 border-black p-12">
+                            <div class="text-8xl mb-4">🛒</div>
+                            <h2 class="text-4xl font-bold mb-4">GIỎ HÀNG TRỐNG!</h2>
+                            <p class="text-xl mb-6">Chưa có sản phẩm nào trong giỏ hàng</p>
+                            <a href="products.html">
+                                <button class="bg-green-500 text-white font-bold text-xl px-10 py-4 border-4 border-black hover:bg-green-600">MUA SẮM NGAY!</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart with Items -->
+                <div id="cart-with-items" class="hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Cart Items -->
+                        <div class="lg:col-span-2">
+                            <div id="cart-items" class="space-y-4"></div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="lg:col-span-1">
+                            <div class="bg-yellow-200 border-4 border-black p-6 sticky top-4">
+                                <h2 class="text-3xl font-bold mb-6 text-center">TỔNG ĐƠN</h2>
+
+                                <div class="space-y-4 mb-6">
+                                    <div class="flex justify-between text-xl">
+                                        <span class="font-bold">Tạm tính:</span>
+                                        <span id="subtotal">0₫</span>
+                                    </div>
+                                    <div class="flex justify-between text-xl">
+                                        <span class="font-bold">Ship:</span>
+                                        <span class="text-green-600 font-bold">MIỄN PHÍ</span>
+                                    </div>
+                                    <div class="border-t-4 border-black pt-4 flex justify-between">
+                                        <span class="font-bold text-2xl">TỔNG:</span>
+                                        <span id="total" class="font-bold text-3xl text-red-600">0₫</span>
+                                    </div>
+                                </div>
+
+                                <a href="checkout.html">
+                                    <button class="w-full bg-green-600 text-white font-bold text-2xl py-4 mb-3 border-4 border-black hover:bg-green-700">THANH TOÁN</button>
+                                </a>
+
+                                <a href="products.html">
+                                    <button class="w-full bg-blue-600 text-white font-bold text-lg py-3 border-4 border-black hover:bg-blue-700">MUA THÊM</button>
+                                </a>
+
+                                <!-- Info -->
+                                <div class="mt-6 pt-6 border-t-4 border-black space-y-2 text-lg">
+                                    <p>✅ Miễn phí ship</p>
+                                    <p>✅ Bảo hành 12 tháng</p>
+                                    <p>✅ Đổi trả 30 ngày</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center space-y-4">
+                <div class="flex items-center justify-center space-x-2">
+                    <span class="text-3xl">👟</span>
+                    <span class="text-xl font-bold">CỬA HÀNG GIÀY</span>
+                </div>
+                <p class="text-lg">Bán giày giá rẻ - Chất lượng tốt</p>
+                <div class="flex justify-center space-x-6 text-sm">
+                    <a href="index.html" class="hover:text-yellow-400">Trang chủ</a>
+                    <a href="products.html" class="hover:text-yellow-400">Sản phẩm</a>
+                    <a href="#" class="hover:text-yellow-400">Liên hệ</a>
+                </div>
+                <div class="pt-4 border-t border-gray-600">
+                    <p>Hotline: 0123 456 789</p>
+                    <p>Email: banhang@giay.com</p>
+                </div>
+                <p class="text-sm text-gray-400">© 2026 Cửa hàng giày. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script src="cart-page.js"></script>
+</body>
+</html>
